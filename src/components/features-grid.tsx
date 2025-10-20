@@ -39,16 +39,16 @@ const defaultData: FeaturesGridProps = {
   header: {
     title: (
       <>
-        <span className="text-white">Bring </span>
-        <span className="bg-gradient-to-r from-[var(--velvet-700)] to-[var(--velvet-500)] bg-clip-text text-transparent">Akira</span>
-        <span className="text-white"> to life with</span>
+        <span style={{ color: 'var(--of-white)' }}>Bring </span>
+        <span className="of-gradient-text">OnlyBots</span>
+        <span style={{ color: 'var(--of-white)' }}> to life with</span>
         <br />
-        <span className="text-white">conversational video</span>
+        <span style={{ color: 'var(--of-white)' }}>conversational video</span>
       </>
     ),
     description: (
-      <p className="font-sans text-center text-xl text-[oklch(0.708_0_0)]">
-        Enjoy conversational experiences with Akira that looks &amp; feels human.
+      <p className="font-sans text-center text-xl" style={{ color: 'var(--of-text-secondary)' }}>
+        Enjoy conversational experiences with OnlyBots that looks &amp; feels human.
         <br />
         Try our <HighlightedText>Conversational Video Interface</HighlightedText>.
       </p>
@@ -62,7 +62,7 @@ const defaultData: FeaturesGridProps = {
       gradientTo: "oklch(0.15_0_0)",
       subtitle: "Orchestrated Intelligence",
       title: "A face, a brain, and memories",
-      description: "Akira understands the rhythm of conversation, analyzes tone, pacing, and intent to engage naturally, pausing, interrupting, and responding with human-like timing. She continuously processing visual context, reading emotions, and responding intelligently to its environment.",
+      description: "OnlyBots understands the rhythm of conversation, analyzes tone, pacing, and intent to engage naturally, pausing, interrupting, and responding with human-like timing. She continuously processing visual context, reading emotions, and responding intelligently to its environment.",
       colSpan: "lg:col-span-4",
       imageSrc: "/images/product.png",
       videoSrc: "/gigiai.mp4",
@@ -102,7 +102,7 @@ const defaultData: FeaturesGridProps = {
         </svg>
       ),
       title: "Advanced Face Rendering",
-      description: "Powered by the most advanced full-face rendering model ever built, Akira has natural facial movements, micro-expressions, and real-time emotional response, making her feel truly present.",
+      description: "Powered by the most advanced full-face rendering model ever built, OnlyBots has natural facial movements, micro-expressions, and real-time emotional response, making her feel truly present.",
     },
     {
       id: "chat-about-everything",
@@ -129,7 +129,7 @@ const defaultData: FeaturesGridProps = {
         </svg>
       ),
       title: "Empathetic Visual Perception",
-      description: "Akira can see, reads expressions, visual cues, and the environment to engage in a realistic, nuanced way.",
+      description: "OnlyBots can see, reads expressions, visual cues, and the environment to engage in a realistic, nuanced way.",
     },
     {
       id: "always-listening",
@@ -150,7 +150,7 @@ const defaultData: FeaturesGridProps = {
         </svg>
       ),
       title: "Always Here to Listen",
-      description: "Whether you need someone to celebrate with or a shoulder to lean on, Akira is available 24/7 with natural voice conversations and genuine emotional support.",
+      description: "Whether you need someone to celebrate with or a shoulder to lean on, OnlyBots is available 24/7 with natural voice conversations and genuine emotional support.",
     },
   ],
 };
@@ -164,7 +164,7 @@ export default function FeaturesGrid({
     <div className="bg-background text-foreground">
       {/* Header Section */}
       <div className="site-container text-center mb-12 pt-12">
-        <h1 className="font-sans text-balance text-center text-3xl font-semibold tracking-tight md:text-7xl text-white mb-6 mx-auto max-w-4xl">
+        <h1 className="font-sans text-balance text-center text-3xl font-bold tracking-tight md:text-7xl mb-6 mx-auto max-w-4xl" style={{ color: 'var(--of-text-primary)' }}>
           {header.title}
         </h1>
         <div className="max-w-4xl mx-auto px-4">
@@ -178,7 +178,7 @@ export default function FeaturesGrid({
         <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-6 lg:grid-rows-1">
           {largeCards.map((card) => (
             <div key={card.id} className={`${card.colSpan} p-px`}>
-              <div className="bg-[oklab(0.205_0_0_/_0.4)] rounded-xl overflow-hidden h-full flex flex-col transition-all duration-300 hover:shadow-xl lg:hover:shadow-2xl hover:ring-1 hover:ring-neutral-600/80">
+              <div className="of-card overflow-hidden h-full flex flex-col">
                 <div 
                   className="w-full h-64 bg-gradient-to-br flex items-center justify-center"
                   style={{
@@ -186,14 +186,25 @@ export default function FeaturesGrid({
                   }}
                 >
                   {card.videoSrc ? (
-                    <video
-                      src={card.videoSrc}
-                      className="w-full h-full object-cover"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                    />
+                    <div className="relative w-full h-full">
+                      <video
+                        src={card.videoSrc}
+                        className="w-full h-full object-cover"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                      />
+                      {/* OnlyFans Brand Guidelines: White logo overlay for video backgrounds */}
+                      <div className="absolute top-2 left-2 z-10">
+                        <img 
+                          src="/3C557BB0-8363-441E-B279-B22EFAF091FF.PNG"
+                          alt="OnlyBots Logo"
+                          className="w-16 h-auto opacity-90"
+                          style={{ filter: 'brightness(0) invert(1)' }}
+                        />
+                      </div>
+                    </div>
                   ) : card.imageSrc ? (
                     <img
                       src={card.imageSrc}
@@ -207,13 +218,13 @@ export default function FeaturesGrid({
                   )}
                 </div>
                 <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="font-heading text-[oklch(0.556_0_0)] text-xs font-semibold uppercase tracking-wider mb-2">
+                  <h3 className="font-heading text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--of-blue)' }}>
                     {card.subtitle}
                   </h3>
-                  <h4 className="font-heading text-xl font-medium text-white mb-3">
+                  <h4 className="font-heading text-xl font-medium mb-3" style={{ color: 'var(--of-text-primary)' }}>
                     {card.title}
                   </h4>
-                  <p className="font-sans text-[oklch(0.708_0_0)] text-[13px] flex-1 leading-relaxed">
+                  <p className="font-sans text-[13px] flex-1 leading-relaxed" style={{ color: 'var(--of-text-secondary)' }}>
                     {card.description}
                   </p>
                 </div>
@@ -225,16 +236,16 @@ export default function FeaturesGrid({
         {/* Row 2: Three equal feature cards */}
         <div className="grid gap-5 sm:gap-6 md:grid-cols-3">
           {smallCards.map((card) => (
-            <div key={card.id} className="bg-[oklab(0.205_0_0_/_0.7)] border border-[oklab(0.371_0_0_/_0.5)] rounded-xl p-5 cursor-pointer hover:bg-[oklab(0.205_0_0_/_0.8)] transition-colors duration-200 flex flex-col min-h-[200px]">
+            <div key={card.id} className="of-card p-5 cursor-pointer flex flex-col min-h-[200px]">
               <div className="flex items-start gap-4 mb-4">
-                <div className="p-3 rounded-lg text-[oklch(0.87_0_0)]">
+                <div className="p-3 rounded-lg" style={{ color: 'var(--of-blue)' }}>
                   {card.icon}
                 </div>
-                <h3 className="font-heading text-white text-base font-bold">
+                <h3 className="font-heading text-base font-bold" style={{ color: 'var(--of-text-primary)' }}>
                   {card.title}
                 </h3>
               </div>
-              <p className="font-sans text-[oklch(0.708_0_0)] text-[13px] flex-1 leading-relaxed">
+              <p className="font-sans text-[13px] flex-1 leading-relaxed" style={{ color: 'var(--of-text-secondary)' }}>
                 {card.description}
               </p>
             </div>

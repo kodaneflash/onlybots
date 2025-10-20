@@ -22,13 +22,13 @@ export interface FeatureShowcaseCardProps {
 export function FeatureShowcaseCard({
   title = (
     <>
-      The fastest, most <span className="bg-gradient-to-r from-[var(--velvet-700)] to-[var(--velvet-500)] bg-clip-text text-transparent">lifelike</span> AI companion model
+      The fastest, most <span className="of-gradient-text">lifelike</span> AI companion model
     </>
   ),
   paragraphs = [
     (
       <>
-        Akira mirrors how people see, think, and respond, in real time.
+        OnlyBots mirrors how people see, think, and respond, in real time.
       </>
     ),
     (
@@ -44,7 +44,7 @@ export function FeatureShowcaseCard({
   ],
   imageSrc = '/transform.webp',
   videoSrc,
-  imageAlt = 'Akira preview',
+  imageAlt = 'OnlyBots preview',
   gradientFrom = 'oklch(0.3_0_0_/_0.30)',
   gradientTo = 'oklch(0.15_0_0_/_0.30)'
   ,
@@ -54,28 +54,24 @@ export function FeatureShowcaseCard({
   return (
     <section className="max-w-[1320px] mx-auto">
       <div
-        className={[
-          // Base visual language aligned with FeaturesGrid cards
-          'bg-[oklab(0.205_0_0_/_0.7)]',
-          'border border-[oklab(0.371_0_0_/_0.5)]',
-          // Layout & effects per spec
-          'rounded-[28px]',
-          'shadow-[0_20px_80px_rgba(0,0,0,.08)]',
-          'p-6 lg:p-12',
-        ].join(' ')}
+        className="of-card rounded-[28px] p-6 lg:p-12"
+        style={{
+          boxShadow: 'var(--shadow-xl)'
+        }}
         role="region"
         aria-label="Feature showcase"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left: Copy */}
           <div>
-            <h2 className="font-heading text-white tracking-tight text-3xl md:text-4xl lg:text-5xl">
+            <h2 className="font-heading tracking-tight text-3xl md:text-4xl lg:text-5xl" style={{ color: 'var(--of-text-primary)' }}>
               {title}
             </h2>
             {paragraphs?.map((para, idx) => (
               <p
                 key={idx}
-                className="font-sans text-[oklch(0.708_0_0)] text-base lg:text-lg leading-[1.65] mt-4"
+                className="font-sans text-base lg:text-lg leading-[1.65] mt-4"
+                style={{ color: 'var(--of-text-secondary)' }}
               >
                 {para}
               </p>
@@ -93,15 +89,26 @@ export function FeatureShowcaseCard({
             <div className="pointer-events-none absolute inset-0 ring-inset ring-1 ring-black/5" />
 
             {videoSrc ? (
-              <video
-                src={videoSrc}
-                className="absolute inset-0 w-full h-full object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-                aria-label={imageAlt}
-              />
+              <div className="absolute inset-0 w-full h-full">
+                <video
+                  src={videoSrc}
+                  className="w-full h-full object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  aria-label={imageAlt}
+                />
+                {/* OnlyFans Brand Guidelines: White logo overlay for video backgrounds */}
+                <div className="absolute top-3 left-3 z-10">
+                  <img 
+                    src="/3C557BB0-8363-441E-B279-B22EFAF091FF.PNG"
+                    alt="OnlyBots Logo"
+                    className="w-20 h-auto opacity-90"
+                    style={{ filter: 'brightness(0) invert(1)' }}
+                  />
+                </div>
+              </div>
             ) : imageSrc ? (
               mediaFit === 'cover' ? (
                 // eslint-disable-next-line @next/next/no-img-element

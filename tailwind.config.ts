@@ -9,20 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand Colors (Velvet Pink Series)
-        velvet: {
-          300: "#F7A5B5", // Subtle tint
-          500: "#F97187", // CTA button pink - call-to-action
-          600: "#F97086", // Logo pink - signature brand color
-          700: "#EC5A7A", // Primary brand pink - used widely
+        // OnlyFans Brand Colors - Primary
+        of: {
+          blue: "#00A5DF",      // Primary blue
+          white: "#FFFFFF",     // Pure white
         },
-        // Core Surface Colors (Obsidian Series)
-        obsidian: {
-          700: "#1F1F1F", // Hover surface states
-          800: "#171717", // Deeper surface elements
-          900: "#1A1A1A", // Card backgrounds
-          950: "#131313", // Main app background (darkest)
-        },
+        // OnlyFans Brand Colors - Secondary
+        "of-midnight": "#003057",      // Deep midnight blue
+        "of-dark-gray": "#2B5B6C",     // Dark blue-gray
+        "of-blue-gray": "#6197B0",     // Mid blue-gray
+        "of-soft-blue": "#9BD3DD",     // Soft light blue
+      },
+      fontFamily: {
+        sans: ["var(--font-apercu)", "system-ui", "sans-serif"],
       },
     },
   },

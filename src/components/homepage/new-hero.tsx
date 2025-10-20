@@ -11,11 +11,11 @@ import { AkiraTagline } from "@/components/ui/tagline-text";
 export function TelegramPill() {
   return (
     <a
-      href="https://t.me/akiraonsol"
+      href="https://t.me/onlybotssol"
       target="_blank"
       rel="noreferrer noopener"
       aria-label="Join our Telegram"
-      className="inline-flex items-center gap-2 rounded-full border border-[oklch(0.439_0_0/0.5)] px-3 py-1 text-[oklch(0.87_0_0)] text-sm focus:outline-none focus:ring-2 focus:ring-[oklch(0.708_0_0)]/60"
+      className="of-badge inline-flex items-center gap-2 transition-all duration-200 hover:scale-105"
     >
       <TelegramLogo className="h-5 w-5" />
       <span className="whitespace-nowrap">Join our Telegram</span>
@@ -79,14 +79,12 @@ export function HeroSectionWithBeamsAndGrid() {
         <TelegramPill />
       </div>
 
-      <h2 className="relative z-50 mx-auto mb-4 mt-4 max-w-4xl text-balance text-center text-3xl font-semibold tracking-tight md:text-7xl" style={{ color: 'var(--text-primary)' }}>
+      <h2 className="relative z-50 mx-auto mb-4 mt-4 max-w-4xl text-balance text-center text-3xl font-bold tracking-tight md:text-7xl" style={{ color: '#242529' }}>
         <Balancer>
           Meet your AI companion,{" "}
-          <div className="relative mx-auto inline-block w-max [filter:drop-shadow(0px_1px_3px_rgba(236,_90,_122,_0.3))]">
-            <div className="bg-gradient-to-r from-[var(--velvet-700)] to-[var(--velvet-500)] bg-clip-text text-transparent">
-              <span className="">Akira.</span>
-            </div>
-          </div>
+          <span className="of-gradient-text">
+            Akira.
+          </span>
         </Balancer>
       </h2>
       <div className="relative z-50 mx-auto mt-4 max-w-lg px-4">
@@ -95,7 +93,7 @@ export function HeroSectionWithBeamsAndGrid() {
       <div className="mb-10 mt-8 flex w-full flex-col items-center justify-center gap-4 px-8 sm:flex-row md:mb-20">
         <button
           onClick={() => router.push('/chat')}
-          className="btn-primary group relative z-20 flex h-12 w-full cursor-pointer items-center justify-center space-x-2 rounded-lg px-6 py-3 text-center text-sm font-semibold leading-6 text-white no-underline transition duration-200 hover:scale-105 sm:w-52"
+          className="btn-primary group relative z-20 flex h-12 w-full cursor-pointer items-center justify-center space-x-2 text-center text-sm no-underline sm:w-52"
         >
           Launch App
         </button>
@@ -103,12 +101,7 @@ export function HeroSectionWithBeamsAndGrid() {
           onClick={() => {
             window.open('https://x.com/myakirasol', '_blank', 'noopener,noreferrer');
           }}
-          className="group relative z-20 flex h-12 w-full cursor-pointer items-center justify-center space-x-2 rounded-lg px-6 py-3 text-sm font-semibold leading-6 no-underline transition duration-200 hover:-translate-y-0.5 sm:w-52 border-2 hover:scale-105"
-          style={{ 
-            backgroundColor: 'var(--obsidian-800)', 
-            color: 'var(--text-primary)',
-            borderColor: 'var(--velvet-600)'
-          }}
+          className="btn-secondary group relative z-20 flex h-12 w-full cursor-pointer items-center justify-center space-x-2 text-sm no-underline sm:w-52"
         >
           Follow our
           <svg 
@@ -128,27 +121,38 @@ export function HeroSectionWithBeamsAndGrid() {
       </div>
       <div
         ref={containerRef}
-        className="relative mx-auto max-w-7xl rounded-[32px] border p-2 backdrop-blur-lg md:p-4"
+        className="relative mx-auto max-w-7xl rounded-[32px] border p-2 backdrop-blur-lg md:p-4 shadow-container"
         style={{ 
-          borderColor: 'var(--border)', 
-          backgroundColor: 'var(--obsidian-800)' 
+          borderColor: 'var(--of-border-light)', 
+          backgroundColor: 'var(--of-white)' 
         }}
       >
         <div 
           className="rounded-[24px] border p-2" 
           style={{ 
-            borderColor: 'var(--border)', 
-            backgroundColor: 'var(--obsidian-900)' 
+            borderColor: 'var(--of-border-light)', 
+            backgroundColor: 'var(--of-surface-secondary)' 
           }}
         >
-          <video
-            src="/gigi.mp4"
-            className="rounded-[20px] w-full h-auto"
-            autoPlay
-            muted
-            loop
-            playsInline
-          />
+          <div className="relative">
+            <video
+              src="/gigi.mp4"
+              className="rounded-[20px] w-full h-auto"
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
+            {/* OnlyFans Brand Guidelines: White logo overlay for video backgrounds */}
+            <div className="absolute top-4 left-4 z-10">
+              <img 
+                src="/3C557BB0-8363-441E-B279-B22EFAF091FF.PNG"
+                alt="OnlyBots Logo"
+                className="w-24 h-auto opacity-90"
+                style={{ filter: 'brightness(0) invert(1)' }} // Makes the logo white
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -169,7 +173,7 @@ const BackgroundGrids = () => {
       <div 
         className="relative h-full w-full bg-gradient-to-b from-transparent to-transparent"
         style={{ 
-          backgroundImage: `linear-gradient(to bottom, transparent, var(--obsidian-800), transparent)` 
+          backgroundImage: `linear-gradient(to bottom, transparent, var(--of-surface-secondary), transparent)` 
         }}
       >
         <GridLineVertical className="left-0" />
@@ -293,7 +297,7 @@ const CollisionMechanism = ({
           beamOptions.className,
         )}
         style={{
-          backgroundImage: `linear-gradient(to top, var(--velvet-700), var(--velvet-500), transparent)`
+          backgroundImage: `linear-gradient(to top, var(--of-blue), var(--of-soft-blue), transparent)`
         }}
       />
       <AnimatePresence>
@@ -331,7 +335,7 @@ const Explosion = ({ ...props }: React.HTMLProps<HTMLDivElement>) => {
         transition={{ duration: 1, ease: "easeOut" }}
         className="absolute -inset-x-10 top-0 m-auto h-[4px] w-10 rounded-full blur-sm"
         style={{
-          backgroundImage: `linear-gradient(to right, transparent, var(--velvet-600), transparent)`
+          backgroundImage: `linear-gradient(to right, transparent, var(--of-blue), transparent)`
         }}
       ></motion.div>
       {spans.map((span) => (
@@ -342,7 +346,7 @@ const Explosion = ({ ...props }: React.HTMLProps<HTMLDivElement>) => {
           transition={{ duration: Math.random() * 1.5 + 0.5, ease: "easeOut" }}
           className="absolute h-1 w-1 rounded-full"
           style={{
-            backgroundImage: `linear-gradient(to bottom, var(--velvet-600), var(--velvet-500))`
+            backgroundImage: `linear-gradient(to bottom, var(--of-blue), var(--of-soft-blue))`
           }}
         />
       ))}
@@ -361,13 +365,13 @@ const GridLineVertical = ({
     <div
       style={
         {
-          "--background": "var(--obsidian-950)",
-          "--color": "rgba(236, 90, 122, 0.2)",
+          "--background": "var(--of-white)",
+          "--color": "rgba(0, 165, 223, 0.15)",
           "--height": "5px",
           "--width": "1px",
           "--fade-stop": "90%",
-          "--offset": offset || "150px", //-100px if you want to keep the line inside
-          "--color-dark": "rgba(236, 90, 122, 0.3)",
+          "--offset": offset || "150px",
+          "--color-dark": "rgba(0, 165, 223, 0.25)",
           maskComposite: "exclude",
         } as React.CSSProperties
       }

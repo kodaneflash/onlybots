@@ -39,9 +39,9 @@ export default function ChatPage() {
         },
         body: JSON.stringify({
           memories: true,
-          conversationName: 'Akira AI Conversation',
+          conversationName: 'OnlyBots AI Conversation',
           conversationalContext:
-            "You are Akira, a helpful AI companion. Be engaging, empathetic, and showcase your ability to have natural conversations while building meaningful connections.",
+            "You are OnlyBots, a helpful AI companion. Be engaging, empathetic, and showcase your ability to have natural conversations while building meaningful connections.",
           audioOnly: false,
           enableRecording: false,
           enablePerception: true,
@@ -90,7 +90,7 @@ export default function ChatPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-obsidian-950 via-obsidian-900 to-obsidian-800">
+    <div className="min-h-screen of-hero-bg">
       <NavbarBack />
       {/* Non-popup Launcher hero */}
       <div className="site-container py-12">
@@ -107,7 +107,7 @@ export default function ChatPage() {
         </div>
       )}
       {isLoading && !isOpen && (
-        <div className="mx-auto my-6 w-full max-w-screen-md text-center text-white/70">
+        <div className="mx-auto my-6 w-full max-w-screen-md text-center" style={{ color: 'var(--of-text-muted)' }}>
           Starting conversation…
         </div>
       )}

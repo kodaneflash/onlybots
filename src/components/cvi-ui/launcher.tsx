@@ -15,9 +15,20 @@ export const Launcher: React.FC<LauncherProps> = ({ onStart }) => {
         {/* Compact hero container */}
         <div className="relative overflow-hidden rounded-lg mx-auto w-full max-w-[1000px]">
           {/* Background video */}
-          <video className="absolute inset-0 h-full w-full object-cover" autoPlay playsInline muted loop>
-            <source src="/gigi.mp4" type="video/mp4" />
-          </video>
+          <div className="absolute inset-0 h-full w-full">
+            <video className="h-full w-full object-cover" autoPlay playsInline muted loop>
+              <source src="/gigi.mp4" type="video/mp4" />
+            </video>
+            {/* OnlyFans Brand Guidelines: White logo overlay for video backgrounds */}
+            <div className="absolute top-4 left-4 z-10">
+              <img 
+                src="/3C557BB0-8363-441E-B279-B22EFAF091FF.PNG"
+                alt="OnlyBots Logo"
+                className="w-20 h-auto opacity-90"
+                style={{ filter: 'brightness(0) invert(1)' }}
+              />
+            </div>
+          </div>
           {/* Aspect wrapper - fixed size at md+, responsive below */}
           <div className="relative w-full aspect-video md:h-[562px] md:aspect-auto md:w-[1000px]">
             {/* Veil - no blur */}
@@ -27,9 +38,9 @@ export const Launcher: React.FC<LauncherProps> = ({ onStart }) => {
             <div className="relative z-10 flex h-full w-full flex-col items-center justify-end gap-6 pb-8">
               <p
                 className="shimmer font-medium tracking-wide text-4xl text-transparent bg-clip-text bg-[linear-gradient(90deg,_rgb(255,_255,_255),_rgba(255,_255,_255,_0.5)_50%,_rgb(255,_255,_255))] bg-stone-100"
-                data-text="Gigi is calling"
+                data-text="OnlyBots is calling"
               >
-                Gigi is calling
+                OnlyBots is calling
               </p>
 
               <StartCallButton onClick={onStart} />

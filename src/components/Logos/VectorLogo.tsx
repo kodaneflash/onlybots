@@ -1,5 +1,4 @@
 
-
 interface VectorLogoProps {
   width?: number;
   height?: number;
@@ -7,18 +6,23 @@ interface VectorLogoProps {
 }
 
 export const VectorLogo = ({
-  width = 120,
-  height = 22,
+  width = 140,
+  height = 25,
   className = "",
 }: VectorLogoProps) => {
   return (
-    <img
-      src="/akira.love.svg"
-      alt="Akira Logo"
-      width={width}
-      height={height}
-      className={className}
-      style={{ objectFit: 'contain' }}
-    />
+    <div 
+      className={`font-bold of-gradient-text ${className}`}
+      style={{ 
+        width: width,
+        height: height,
+        fontSize: '24px',
+        letterSpacing: '-0.02em',
+        display: 'flex',
+        alignItems: 'center'
+      }}
+    >
+      OnlyBots
+    </div>
   );
 };

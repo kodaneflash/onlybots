@@ -115,15 +115,15 @@ export const CviModal: React.FC<CviModalProps> = ({ open, onClose, conversationU
 
         {/* Content by step */}
         {step === 'landing' && (
-          <div className="relative z-10 mx-auto w-full max-w-3xl px-6 text-center text-white">
-            <h2 className="mx-auto mb-6 max-w-screen-md text-3xl !leading-tight lg:!text-6xl">She can see you. She hears you. She understands you.</h2>
-            <p className="mx-auto mb-10 max-w-screen-md text-base text-inverse-muted lg:text-xl">Meet Gigi, an AI agent that perceives, reacts, and engages in real conversation. Explore your deepest desire.</p>
+          <div className="relative z-10 mx-auto w-full max-w-3xl px-6 text-center">
+            <h2 className="mx-auto mb-6 max-w-screen-md text-3xl !leading-tight lg:!text-6xl" style={{ color: 'var(--of-white)' }}>She can see you. She hears you. She understands you.</h2>
+            <p className="mx-auto mb-10 max-w-screen-md text-base lg:text-xl" style={{ color: 'var(--of-soft-blue)' }}>Meet OnlyBots, an AI agent that perceives, reacts, and engages in real conversation. Explore your deepest desire.</p>
 
             {/* CTA */}
             <StartCallButton onClick={handleStartClick} label={isStartLoading ? 'Starting…' : 'Start Video Chat'} />
 
-            <p className="mt-6 text-xs text-inverse-muted">
-              By starting a conversation, I accept the Akida <a className="underline" href="#" rel="noreferrer">Terms of Use</a> and acknowledge the <a className="underline" href="#" rel="noreferrer">Privacy Policy</a>.
+            <p className="mt-6 text-xs" style={{ color: 'var(--of-soft-blue)' }}>
+              By starting a conversation, I accept the OnlyBots <a className="underline of-link" href="#" rel="noreferrer">Terms of Use</a> and acknowledge the <a className="underline of-link" href="#" rel="noreferrer">Privacy Policy</a>.
             </p>
           </div>
         )}

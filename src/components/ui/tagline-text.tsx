@@ -14,12 +14,14 @@ export function TaglineText({
   const baseStyles = "font-sans leading-relaxed";
   
   const variantStyles = {
-    hero: "text-center text-base/6 text-[oklch(0.708_0_0)]",
-    features: "text-xl text-[oklch(0.708_0_0)] max-w-4xl mx-auto"
+    hero: "text-center text-base/6",
+    features: "text-xl max-w-4xl mx-auto"
   };
 
+  const colorStyle = { color: 'var(--of-text-secondary)' };
+
   return (
-    <p className={`${baseStyles} ${variantStyles[variant]} ${className}`}>
+    <p className={`${baseStyles} ${variantStyles[variant]} ${className}`} style={colorStyle}>
       {children}
     </p>
   );
@@ -28,7 +30,7 @@ export function TaglineText({
 // Highlighted text component for emphasis
 export function HighlightedText({ children }: { children: React.ReactNode }) {
   return (
-    <span className="text-[oklch(0.922_0_0)] font-semibold">
+    <span className="font-semibold" style={{ color: 'var(--of-text-primary)' }}>
       {children}
     </span>
   );

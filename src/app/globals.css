@@ -1,105 +1,180 @@
 @import "tailwindcss";
 
-/* --- Candy Dark Theme: Premium AI/Tech Palette --- */
+/* ==========================================================================
+   OnlyFans Brand System
+   Based on official brand guidelines 2021.09.28
+   ========================================================================== */
+
 :root {
-  /* Core Surface Colors (Obsidian Series) */
-  --obsidian-950: #131313;           /* Main app background (darkest) */
-  --obsidian-900: #1A1A1A;           /* Card backgrounds */
-  --obsidian-800: #171717;           /* Deeper surface elements */
-  --obsidian-700: #1F1F1F;           /* Hover surface states */
-
-  /* Brand Colors (Velvet Pink Series) */
-  --velvet-700: #EC5A7A;             /* Primary brand pink - used widely */
-  --velvet-600: #F97086;             /* Logo pink - signature brand color */
-  --velvet-500: #F97187;             /* CTA button pink - call-to-action */
-  --velvet-300: color-mix(in srgb, var(--velvet-600) 60%, white 40%); /* Subtle tint */
-
-  /* Typography Colors */
-  --text-primary: #FFFFFF;           /* Headings and strong text (pure white) */
-  --text-muted: #A4A4A4;             /* Body text - muted gray */
-
-  /* UI Elements */
-  --border: #363636;                 /* Borders and dividers */
-
-  /* Semantic Color Mappings */
-  --color-bg: var(--obsidian-950);
-  --color-surface: var(--obsidian-900);
-  --color-surface-2: var(--obsidian-800);
-  --color-surface-3: var(--obsidian-700);
-  --color-border: var(--border);
-  --color-text: var(--text-primary);
-  --color-muted: var(--text-muted);
-  --color-primary: var(--velvet-600);       /* Signature brand color */
-  --color-primary-700: var(--velvet-700);   /* Primary brand pink */
-  --color-primary-500: var(--velvet-500);   /* CTA pink */
-  --color-accent: var(--velvet-700);
-  --color-accent-2: var(--velvet-500);
-
-  /* Additional Semantic Colors */
-  --color-success-500: #38D39F;
-  --color-warning-500: #F2B544;
-  --color-danger-500: #F23F5D;
-
-  /* Special Effects */
-  --shadow-glow: 0 0 24px color-mix(in srgb, var(--color-primary) 35%, transparent);
-
-  /* Signature Gradients */
-  --gradient-velvet-bloom: linear-gradient(135deg, var(--velvet-700) 0%, var(--velvet-600) 45%, var(--velvet-500) 100%);
-  --gradient-rose-kiss: linear-gradient(135deg, var(--velvet-700), var(--velvet-500));
-  --gradient-obsidian-sheen: linear-gradient(180deg, color-mix(in srgb, transparent 70%, black) 0%, transparent 60%);
+  /* --- Primary Brand Colors --- */
+  --of-blue: #00A5DF;                /* Primary brand blue (PMS 2202 C) */
+  --of-white: #FFFFFF;               /* Pure white */
   
-  /* Chat UI Color Palette - Updated to candy dark scheme */
-  --chat-primary: var(--velvet-600);
-  --chat-primary-light: var(--velvet-300);
-  --chat-secondary: var(--velvet-500);
-  --chat-accent: var(--velvet-700);
-  --chat-bg: color-mix(in srgb, var(--obsidian-900) 80%, transparent 20%);
-  --chat-text: var(--text-primary);
-  --chat-user-bubble: color-mix(in srgb, var(--velvet-600) 20%, var(--obsidian-800) 80%);
-  --chat-bot-bubble: color-mix(in srgb, var(--velvet-700) 15%, var(--obsidian-700) 85%);
+  /* --- Secondary Brand Colors --- */
+  --of-midnight: #003057;            /* Midnight blue (P 540 C) */
+  --of-dark-gray: #2B5B6C;           /* Dark blue-gray (P 2181 C) */
+  --of-blue-gray: #6197B0;           /* Blue-gray (P 4148 C) */
+  --of-soft-blue: #9BD3DD;           /* Soft blue (629 C) */
+  --of-black: #242529;               /* Black from secondary palette */
+  --of-dark-gray-2: #8A96A3;         /* Dark Gray from secondary */
+  --of-light-gray: #ADB6BF;          /* Light Gray from secondary */
+  --of-extra-light-gray: #E2E5E8;    /* Extra Light Gray from secondary */
 
-  /* Legacy mappings for compatibility */
+  /* --- Surface & Background Colors --- */
+  --of-surface-primary: #FFFFFF;     /* Primary surfaces */
+  --of-surface-secondary: #F8F9FA;   /* Secondary surfaces */
+  --of-surface-tertiary: #E9ECEF;    /* Tertiary surfaces */
+  --of-surface-dark: var(--of-midnight);  /* Dark surfaces */
+  
+  /* --- Typography Colors --- */
+  --of-text-primary: var(--of-midnight);     /* Primary text */
+  --of-text-secondary: var(--of-dark-gray);  /* Secondary text */
+  --of-text-muted: var(--of-blue-gray);      /* Muted text */
+  --of-text-light: var(--of-white);          /* Light text on dark backgrounds */
+
+  /* --- UI Element Colors --- */
+  --of-border-light: #DEE2E6;        /* Light borders */
+  --of-border-medium: var(--of-blue-gray);  /* Medium borders */
+  --of-border-strong: var(--of-dark-gray);  /* Strong borders */
+
+  /* --- Semantic Color Mappings --- */
+  --color-bg: var(--of-white);
+  --color-surface: var(--of-surface-secondary);
+  --color-surface-2: var(--of-surface-tertiary);
+  --color-surface-dark: var(--of-surface-dark);
+  --color-border: var(--of-border-light);
+  --color-text: var(--of-text-primary);
+  --color-text-muted: var(--of-text-muted);
+  --color-primary: var(--of-blue);
+  --color-primary-dark: var(--of-midnight);
+  --color-accent: var(--of-soft-blue);
+
+  /* --- State Colors --- */
+  --color-success: #32C75C;
+  --color-warning: #F2B544;
+  --color-danger: #DC3545;
+  --color-info: var(--of-blue);
+
+  /* --- Brand Gradients --- */
+  --gradient-primary: linear-gradient(135deg, var(--of-midnight) 0%, var(--of-dark-gray) 50%, var(--of-blue-gray) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--of-blue) 0%, var(--of-soft-blue) 100%);
+  --gradient-hero: linear-gradient(180deg, var(--of-white) 0%, var(--of-surface-secondary) 100%);
+
+  /* --- Shadow System --- */
+  --shadow-sm: 0 1px 2px rgba(0, 48, 87, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 48, 87, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 48, 87, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 48, 87, 0.12);
+  --shadow-glow: 0 0 24px rgba(0, 165, 223, 0.25);
+  --shadow-blue: 0 4px 14px rgba(0, 165, 223, 0.3);
+
+  /* --- Border Radius System --- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* --- CVI Shell Integration (maintaining compatibility) --- */
+  --dialog-w: 82.5rem;
+  --radius-container: 28px;
+  --primary: var(--of-blue);
+  --success: var(--color-success);
+
+  /* --- Legacy Mappings --- */
   --background: var(--color-bg);
   --foreground: var(--color-text);
 
-  /* CVI Shell Tokens */
-  --dialog-w: 82.5rem; /* 1320px */
-  --radius-container: 28px;
-  --primary: #F230AA; /* neon pink */
-  --success: #32C75C; /* green CTA */
+  /* --- Chat UI Integration --- */
+  --chat-primary: var(--of-blue);
+  --chat-bg: var(--of-surface-secondary);
+  --chat-text: var(--of-text-primary);
+  --chat-user-bubble: var(--of-blue);
+  --chat-bot-bubble: var(--of-surface-tertiary);
+  --chat-border: var(--of-border-light);
 }
 
-/* Tailwind v4 theme configuration */
+/* --- Dark Mode Variant (Optional) --- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--of-midnight);
+    --color-surface: var(--of-dark-gray);
+    --color-surface-2: #1a3a52;
+    --color-text: var(--of-white);
+    --color-text-muted: var(--of-soft-blue);
+    --color-border: rgba(97, 151, 176, 0.2);
+  }
+}
+
+/* --- Tailwind v4 Theme Configuration --- */
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-family-sans: var(--font-geist-sans);
-  --font-family-mono: var(--font-geist-mono);
+  --font-family-sans: var(--font-apercu), system-ui, -apple-system, sans-serif;
   
-  /* Velvet color palette */
-  --color-velvet-300: #F7A5B5;
-  --color-velvet-500: #F97187;
-  --color-velvet-600: #F97086;
-  --color-velvet-700: #EC5A7A;
-  
-  /* Obsidian color palette */
-  --color-obsidian-700: #1F1F1F;
-  --color-obsidian-800: #171717;
-  --color-obsidian-900: #1A1A1A;
-  --color-obsidian-950: #131313;
+  /* OnlyFans color palette for Tailwind */
+  --color-of-blue: #00A5DF;
+  --color-of-white: #FFFFFF;
+  --color-of-midnight: #003057;
+  --color-of-dark-gray: #2B5B6C;
+  --color-of-blue-gray: #6197B0;
+  --color-of-soft-blue: #9BD3DD;
 }
+
+/* ==========================================================================
+   Typography System - Apercu Alternative (Inter)
+   Note: Apercu is a premium font. Using Inter as a modern alternative
+   that provides similar geometric, clean aesthetic
+   ========================================================================== */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-apercu), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Button Styles */
+/* Heading Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--of-text-primary);
+}
+
+/* Button Styles - OnlyFans Brand */
 .btn-primary {
-  background: var(--gradient-velvet-bloom);
-  color: white;
+  background: var(--of-blue);
+  color: var(--of-white);
+  font-weight: 600;
+  border-radius: var(--radius-lg);
+  padding: 12px 24px;
+  box-shadow: var(--shadow-blue);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--of-blue) 85%, black);
   box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--of-blue);
+  font-weight: 600;
+  border: 2px solid var(--of-blue);
+  border-radius: var(--radius-lg);
+  padding: 12px 24px;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--of-blue);
+  color: var(--of-white);
 }
 
 @layer components {
@@ -111,22 +186,40 @@ body {
   }
 }
 
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
 /* CVI Shell Utility Classes */
 .max-w-dialog-w { max-width: var(--dialog-w); }
 .md\:rounded-container { border-radius: var(--radius-container); }
 .md\:border-primary { border-color: var(--primary); }
 .bg-replica { background-image: url("https://cdn.replica.tavus.io/conversational-dialog/rep-dem-bg.webp"); }
-.rounded-button { border-radius: 1000px; }
-.shadow-container{
+.rounded-button { border-radius: var(--radius-full); }
+
+/* OnlyFans Brand Shadow System */
+.shadow-container {
   box-shadow:
-    0 0 0 1px rgba(242,48,170,.25) inset,
-    0 0 24px 8px rgba(242,48,170,.45),
-    0 0 140px 30px rgba(242,48,170,.25);
+    0 0 0 1px rgba(0, 165, 223, 0.15) inset,
+    0 0 24px 8px rgba(0, 165, 223, 0.25),
+    0 0 80px 20px rgba(0, 165, 223, 0.15);
 }
-.shadow-success-btn{ box-shadow: 0 8px 24px rgba(50,199,92,.35); }
-.bg-success{ background-color: var(--success); }
-.text-inverse{ color:#fff; }
-.text-inverse-muted{ color:rgba(245,243,239,.9); }
+
+.shadow-success-btn { 
+  box-shadow: 0 8px 24px rgba(50, 199, 92, 0.35); 
+}
+
+.bg-success { 
+  background-color: var(--success); 
+}
+
+.text-inverse { 
+  color: var(--of-white); 
+}
+
+.text-inverse-muted { 
+  color: var(--of-soft-blue); 
+}
 /* Shimmer calling text */
 .shimmer {
   position: relative;
@@ -237,4 +330,66 @@ body {
 }
 
 /* Hover scale for CTA wrapper */
-.btn-ring:hover .btn-inner { transform: scale(1.03); filter: brightness(1.02); }
+.btn-ring:hover .btn-inner { 
+  transform: scale(1.03); 
+  filter: brightness(1.02); 
+}
+
+/* ==========================================================================
+   OnlyFans Brand Components
+   ========================================================================== */
+
+/* Card Component */
+.of-card {
+  background: var(--of-white);
+  border: 1px solid var(--of-border-light);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+}
+
+.of-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Badge Component */
+.of-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--of-soft-blue);
+  color: var(--of-midnight);
+}
+
+/* Link Styles */
+.of-link {
+  color: var(--of-blue);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.of-link:hover {
+  color: var(--of-dark-gray);
+  text-decoration: underline;
+}
+
+/* Gradient Text */
+.of-gradient-text {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* Hero Gradient Background */
+.of-hero-bg {
+  background: var(--gradient-hero);
+}

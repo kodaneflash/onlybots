@@ -124,11 +124,11 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
 };
 
 export const NavPill = ({ children, isActive = false, className, onClick, variant = "default" }: NavPillProps) => {
-  // Primary variant for Sign In button - uses velvet-500 color
+  // Primary variant - uses OnlyFans brand blue
   if (isActive && variant === "primary") {
     return (
       <button 
-        className={cn("bg-velvet-500 text-white py-1.5 px-6 relative text-center h-9 rounded-full hover:bg-velvet-600 transition-colors whitespace-nowrap", className)}
+        className={cn("bg-of-blue hover:bg-of-dark-gray text-of-white py-1.5 px-6 relative text-center h-9 rounded-full transition-colors whitespace-nowrap font-semibold", className)}
         onClick={onClick}
       >
         {children}
@@ -137,10 +137,10 @@ export const NavPill = ({ children, isActive = false, className, onClick, varian
   }
 
   if (isActive) {
-    // Active state - uses same approach as primary variant with velvet-500 color
+    // Active state - uses OnlyFans brand blue
     return (
       <button 
-        className={cn("bg-velvet-500 text-white py-1.5 px-6 relative text-center h-9 rounded-full hover:bg-velvet-600 transition-colors whitespace-nowrap", className)}
+        className={cn("bg-of-blue hover:bg-of-dark-gray text-of-white py-1.5 px-6 relative text-center h-9 rounded-full transition-colors whitespace-nowrap font-semibold", className)}
         onClick={onClick}
       >
         {children}
@@ -151,7 +151,7 @@ export const NavPill = ({ children, isActive = false, className, onClick, varian
   // Inactive state - simple button without hover effects
   return (
     <button 
-      className={cn("py-1.5 px-6 relative text-center h-9 rounded-full text-foreground/70", className)}
+      className={cn("py-1.5 px-6 relative text-center h-9 rounded-full text-foreground/70 hover:text-of-blue transition-colors", className)}
       onClick={onClick}
     >
       {children}

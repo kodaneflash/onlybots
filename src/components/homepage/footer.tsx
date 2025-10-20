@@ -7,8 +7,8 @@ interface FooterProps {
 
 export default function Footer({ 
   discordUrl = "https://discord.gg/placeholder",
-  twitterUrl = "https://x.com/myakirasol", 
-  companyName = "Akira",
+  twitterUrl = "https://x.com/onlybotssol", 
+  companyName = "OnlyBots",
   year = 2025
 }: FooterProps) {
   return (
@@ -16,15 +16,15 @@ export default function Footer({
       {/* Max-width container that centers and constrains content */}
       <div className="mx-auto max-w-7xl">
         {/* Inner container with border and flex layout */}
-        <div className="items-center justify-between pt-8 flex border-t" style={{ borderColor: 'var(--border, #363636)' }}>
+        <div className="items-center justify-between pt-8 flex border-t" style={{ borderColor: 'var(--of-border-light)' }}>
           {/* Social links */}
-          <div className="gap-x-6 order-2 flex" style={{ color: 'var(--text-primary, #ffffff)' }}>
+          <div className="gap-x-6 order-2 flex" style={{ color: 'var(--of-text-primary)' }}>
             <a 
-              className="rounded-full border px-2 py-2 transition ease-in-out hover:opacity-70 flex items-center justify-center w-9 h-9" 
+              className="rounded-full border px-2 py-2 transition ease-in-out hover:opacity-70 hover:bg-of-soft-blue flex items-center justify-center w-9 h-9" 
               style={{ 
-                borderColor: 'var(--border, #363636)',
-                backgroundColor: 'rgba(26, 26, 26, 0.3)',
-                color: 'var(--text-primary, #ffffff)'
+                borderColor: 'var(--of-border-light)',
+                backgroundColor: 'var(--of-surface-secondary)',
+                color: 'var(--of-blue)'
               }}
               href={discordUrl}
               target="_blank"
@@ -46,11 +46,11 @@ export default function Footer({
               </svg>
             </a>
             <a 
-              className="rounded-full border px-2 py-2 transition ease-in-out hover:opacity-70 flex items-center justify-center w-9 h-9" 
+              className="rounded-full border px-2 py-2 transition ease-in-out hover:opacity-70 hover:bg-of-soft-blue flex items-center justify-center w-9 h-9" 
               style={{ 
-                borderColor: 'var(--border, #363636)',
-                backgroundColor: 'rgba(26, 26, 26, 0.3)',
-                color: 'var(--text-primary, #ffffff)'
+                borderColor: 'var(--of-border-light)',
+                backgroundColor: 'var(--of-surface-secondary)',
+                color: 'var(--of-blue)'
               }}
               href={twitterUrl}
               target="_blank"
@@ -74,7 +74,7 @@ export default function Footer({
           </div>
 
           {/* Copyright */}
-          <p className="text-sm font-bold order-1" style={{ color: 'var(--text-muted, #A4A4A4)' }}>
+          <p className="text-sm font-semibold order-1" style={{ color: 'var(--of-text-muted)' }}>
             © {year} {companyName}. All rights reserved.
           </p>
         </div>
